@@ -12,13 +12,17 @@ register_patient() {
 
     echo ""
     echo "===== Patient Registration ====="
+    echo "Enter 0 at any input to return to Main Menu."
 
     while true
     do
         read -p "Enter patient name: " name
 
-        if [ -z "$name" ]; then
-            echo "Error: Name cannot be empty!"
+        if [ "$name" == "0" ]; then
+            echo "Returning to Main Menu..."
+            return
+        elif [ -z "$name" ]; then
+            echo "Error: Name cannot be empty! Try again or enter 0 for Main Menu."
             continue
         else
             break
@@ -29,14 +33,17 @@ register_patient() {
     do
         read -p "Enter patient age: " age
 
-        if [ -z "$age" ]; then
-            echo "Error: Age cannot be empty!"
+        if [ "$age" == "0" ]; then
+            echo "Returning to Main Menu..."
+            return
+        elif [ -z "$age" ]; then
+            echo "Error: Age cannot be empty! Try again or enter 0 for Main Menu."
             continue
         elif [[ ! "$age" =~ ^[0-9]+$ ]]; then
-            echo "Error: Enter numbers only!"
+            echo "Error: Enter numbers only! Try again or enter 0 for Main Menu."
             continue
         elif [ "$age" -lt 1 ] || [ "$age" -gt 120 ]; then
-            echo "Error: Enter age between 1 and 120!"
+            echo "Error: Enter age between 1 and 120! Try again or enter 0 for Main Menu."
             continue
         else
             break
@@ -47,8 +54,11 @@ register_patient() {
     do
         read -p "Enter health problem: " problem
 
-        if [ -z "$problem" ]; then
-            echo "Error: Problem cannot be empty!"
+        if [ "$problem" == "0" ]; then
+            echo "Returning to Main Menu..."
+            return
+        elif [ -z "$problem" ]; then
+            echo "Error: Problem cannot be empty! Try again or enter 0 for Main Menu."
             continue
         else
             break
@@ -66,11 +76,17 @@ register_patient() {
         read -p "Enter priority: " choice
 
         case $choice in
+            0)
+                echo "Returning to Main Menu..."
+                return
+                ;;
             1) priority=1; break ;;
             2) priority=2; break ;;
             3) priority=3; break ;;
-            *) echo "Error: Select 1, 2 or 3!"
-               continue ;;
+            *)
+                echo "Error: Select 1, 2 or 3! Try again or enter 0 for Main Menu."
+                continue
+                ;;
         esac
     done
 
@@ -199,12 +215,17 @@ search_patient() {
         return
     fi
 
+    echo "Enter 0 to return to Main Menu."
+
     while true
     do
         read -p "Enter Patient ID: " search_id
 
-        if [ -z "$search_id" ]; then
-            echo "Error: Patient ID cannot be empty!"
+        if [ "$search_id" == "0" ]; then
+            echo "Returning to Main Menu..."
+            return
+        elif [ -z "$search_id" ]; then
+            echo "Error: Patient ID cannot be empty! Try again or enter 0 for Main Menu."
             continue
         fi
 
@@ -237,7 +258,7 @@ search_patient() {
         if [ "$found" -eq 1 ]; then
             break
         else
-            echo "Error: Patient not found! Try again."
+            echo "Error: Patient not found! Try again or enter 0 for Main Menu."
         fi
     done
 }
